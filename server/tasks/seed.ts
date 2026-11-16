@@ -1,3 +1,5 @@
+import { defineTask } from "nitropack/runtime"
+
 export default defineTask({
   meta: { description: "Заполнение базы данных начальными данными", name: "db:seed" },
   async run() {

@@ -45,8 +45,6 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
   devtools: { enabled: true },
   experimental: {
-    // Обработчики в `server/` используют автоимпорты h3 и Nitro
-    nitroAutoImports: true,
     prefetchPreloadTags: true,
     staticRoutes: true,
     strictRouteTypes: true,

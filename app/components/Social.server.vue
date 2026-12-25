@@ -23,7 +23,7 @@ const compactSocial = [
   },
   {
     ariaLabel: "E-Mail",
-    icon: "heroicons:at-symbol",
+    icon: "lucide:at-sign",
     to: "mailto:work@exer7um.com",
   },
 ] as const satisfies SocialCard[]

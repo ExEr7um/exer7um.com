@@ -1,7 +1,3 @@
-import type { VueWrapper } from "@vue/test-utils"
-
-import { mountSuspended } from "@nuxt/test-utils/runtime"
-
 import { UBadge, WorkplacesCardDate } from "#components"
 
 describe("Компонент WorkplacesCardDate", () => {
@@ -9,8 +5,8 @@ describe("Компонент WorkplacesCardDate", () => {
 
   let wrapper: VueWrapper
 
-  beforeEach(async () => {
-    wrapper = await mountSuspended(WorkplacesCardDate, { props: { date } })
+  beforeEach(() => {
+    wrapper = mount(WorkplacesCardDate, { props: { date } })
   })
 
   afterEach(() => {

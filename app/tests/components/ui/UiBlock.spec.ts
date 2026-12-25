@@ -1,8 +1,4 @@
 // @vitest-environment happy-dom
-import type { VueWrapper } from "@vue/test-utils"
-
-import { shallowMount } from "@vue/test-utils"
-
 import { UiBlock } from "#components"
 import { TEST_BLOCK } from "~/tests/constants/utils"
 

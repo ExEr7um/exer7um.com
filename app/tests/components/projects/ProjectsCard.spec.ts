@@ -1,8 +1,4 @@
 // @vitest-environment happy-dom
-import type { VueWrapper } from "@vue/test-utils"
-
-import { shallowMount } from "@vue/test-utils"
-
 import { ProjectsCard, UiCardContent } from "#components"
 import projects from "~/tests/constants/projects"
 

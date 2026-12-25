@@ -63,7 +63,16 @@ export default defineNuxtConfig({
   },
   icon: { clientBundle: { scan: true } },
   image: { cloudinary: { baseURL: "https://res.cloudinary.com/exer7um/image/upload/" } },
-  imports: { presets: [builtinPresets.vitest] },
+  imports: {
+    presets: [
+      builtinPresets.vitest,
+      { from: "@nuxt/test-utils/runtime", imports: ["mountSuspended", "registerEndpoint"] },
+      {
+        from: "@vue/test-utils",
+        imports: ["mount", "shallowMount", { name: "VueWrapper", type: true }],
+      },
+    ],
+  },
   linkChecker: false,
   nitro: { cloudflare: { deployConfig: true, nodeCompat: true }, preset: "cloudflare-module" },
   ogImage: false,

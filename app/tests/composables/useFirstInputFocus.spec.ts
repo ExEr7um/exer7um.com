@@ -1,44 +1,35 @@
 // @vitest-environment happy-dom
-import type { VueWrapper } from "@vue/test-utils"
-
-import { shallowMount } from "@vue/test-utils"
-
-import { useFirstInputFocus } from "#imports"
-
 describe("Функция useFirstInputFocus", () => {
-  const testingComponent = defineComponent({
-    setup() {
-      useFirstInputFocus()
-    },
-    template: `<input id="first" /><input id="second" />`,
-  })
-
   let wrapper: VueWrapper
 
-  const mountComponent = () => {
-    wrapper = shallowMount(testingComponent, { attachTo: document.body })
+  /**
+   * Функция для монтирования компонента с двумя инпутами.
+   *
+   * @param customQuery - кастомный запрос для querySelector
+   */
+  const mountComponent = (customQuery?: string) => {
+    wrapper = shallowMount(
+      {
+        setup: () => useFirstInputFocus(customQuery),
+        template: `<input id="first" /><input id="second" />`,
+      },
+      { attachTo: document.body },
+    )
   }
 
   afterEach(() => {
     wrapper.unmount()
   })
 
-  const firstInput = () => wrapper.find<HTMLInputElement>("input#first")
-  const secondInput = () => wrapper.find<HTMLInputElement>("input#second")
-
   test("Фокусируется на первом инпуте", () => {
     mountComponent()
 
-    expect(document.activeElement).toStrictEqual(firstInput().element)
+    expect(document.activeElement).toStrictEqual(wrapper.find("input#first").element)
   })
 
   test("Кастомный селектор", () => {
-    testingComponent.setup = () => {
-      useFirstInputFocus("#second")
-    }
+    mountComponent("#second")
 
-    mountComponent()
-
-    expect(document.activeElement).toStrictEqual(secondInput().element)
+    expect(document.activeElement).toStrictEqual(wrapper.find("input#second").element)
   })
 })

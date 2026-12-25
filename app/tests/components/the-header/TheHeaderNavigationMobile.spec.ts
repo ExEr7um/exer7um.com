@@ -1,15 +1,11 @@
-import type { VueWrapper } from "@vue/test-utils"
-
-import { mountSuspended } from "@nuxt/test-utils/runtime"
-
 import { TheHeaderNavigationMobile, UButton } from "#components"
 import navigation from "~/tests/constants/navigation"
 
 describe("Компонент TheHeaderNavigationMobile", () => {
   let wrapper: VueWrapper
 
-  beforeEach(async () => {
-    wrapper = await mountSuspended(TheHeaderNavigationMobile, { props: { navigation } })
+  beforeEach(() => {
+    wrapper = mount(TheHeaderNavigationMobile, { props: { navigation } })
   })
 
   afterEach(() => {

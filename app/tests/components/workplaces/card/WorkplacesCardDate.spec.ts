@@ -28,7 +28,23 @@ describe("Компонент WorkplacesCardDate", () => {
       expect(wrapper.text()).toBe("январь 2024")
     })
 
-    test.todo("Локализация")
+    test("Локализация", async () => {
+      wrapper.vm.$i18n.locale = "en"
+      await nextTick()
+
+      expect(wrapper.text()).toBe("January 2024")
+
+      wrapper.vm.$i18n.locale = "ru"
+    })
+
+    test("Месяц не зависит от часового пояса", async () => {
+      vi.stubEnv("TZ", "America/New_York")
+      await wrapper.setProps({ date: "2024-03-01T00:00:00.000Z" })
+
+      expect(wrapper.text()).toBe("март 2024")
+
+      vi.unstubAllEnvs()
+    })
   })
 
   describe("Стилизация присутствия даты", () => {

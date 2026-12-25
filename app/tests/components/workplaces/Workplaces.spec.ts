@@ -18,12 +18,14 @@ describe("Компонент Workplaces", () => {
   })
 
   beforeEach(async () => {
+    vi.useFakeTimers({ now: new Date("2025-12-15"), toFake: ["Date"] })
     wrapper = await mountSuspended(Workplaces)
   })
 
   afterEach(() => {
     userRequest = undefined
     wrapper.unmount()
+    vi.useRealTimers()
   })
 
   describe("Заголовок блока", () => {
@@ -38,7 +40,7 @@ describe("Компонент Workplaces", () => {
     })
   })
 
-  test.todo("Отображается правильный подзаголовок", () => {
+  test("Отображается правильный подзаголовок", () => {
     expect(wrapper.find("h3").text()).toBe("1 год 8 месяцев")
   })
 

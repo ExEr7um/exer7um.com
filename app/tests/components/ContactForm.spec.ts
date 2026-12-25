@@ -6,6 +6,13 @@ import { createError, readBody } from "h3"
 
 import { ContactForm } from "#components"
 
+/**
+ * Функция для получения ошибки валидации пустой электронной почты.
+ *
+ * @returns текст ошибки
+ */
+const emailError = () => messageSchema.shape.email.safeParse("").error?.issues[0]?.message
+
 describe("Компонент ContactForm", () => {
   let wrapper: VueWrapper
   let userRequest: H3Event | undefined
@@ -73,6 +80,17 @@ describe("Компонент ContactForm", () => {
 
   test("Фокусировка на первом инпуте", () => {
     expect(document.activeElement).toStrictEqual(name().element)
+  })
+
+  test("Ошибки валидации меняют язык вместе с приложением", async () => {
+    expect(emailError()).toBe("Неверный email адрес")
+
+    wrapper.vm.$i18n.locale = "en"
+    await nextTick()
+
+    expect(emailError()).toBe("Invalid email address")
+
+    wrapper.vm.$i18n.locale = "ru"
   })
 
   describe("Отправка сообщения", () => {

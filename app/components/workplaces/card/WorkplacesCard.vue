@@ -15,9 +15,11 @@ defineProps<{
     <NuxtImg
       :alt="workplace.title"
       class="size-28 rounded-lg sm:size-40"
+      height="160"
       loading="lazy"
       provider="cloudinary"
       :src="workplace.logo"
+      width="160"
     />
     <div class="col-span-2 flex flex-col gap-y-6 self-center lg:col-span-1">
       <UiCardContent

@@ -1,7 +1,4 @@
-import type { VueWrapper } from "@vue/test-utils"
-
-import { shallowMount } from "@vue/test-utils"
-
+// @vitest-environment happy-dom
 import { UButton, UiShowAllButton } from "#components"
 
 describe("UiShowAllButton", () => {

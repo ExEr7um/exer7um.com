@@ -1,7 +1,3 @@
-import type { VueWrapper } from "@vue/test-utils"
-
-import { mountSuspended } from "@nuxt/test-utils/runtime"
-
 import { UiContactMeButton } from "#components"
 
 describe("Компонент UiContactMeButton", () => {

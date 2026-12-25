@@ -1,7 +1,3 @@
-import type { VueWrapper } from "@vue/test-utils"
-
-import { mountSuspended } from "@nuxt/test-utils/runtime"
-
 import { TheHeader } from "#components"
 
 describe("Компонент TheHeader", () => {

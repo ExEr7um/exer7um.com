@@ -1,19 +1,9 @@
 <script setup lang="ts">
-const { availableLocales, locale, t } = useI18n({ useScope: "local" })
+const { locale, t } = useI18n({ useScope: "local" })
 const switchLocalePath = useSwitchLocalePath()
 
-/** Код следующей локализации в списке */
-const nextLocaleCode = computed(() => {
-  /** Порядковый номер текущего языка локализации */
-  const currentLocaleIndex = useArrayFindIndex(
-    availableLocales,
-    (localeCode) => localeCode === locale.value,
-  )
-
-  // Если локализация последняя в списке, то возвращается код первой из списка
-  // Иначе возвращается код следующей локализации
-  return availableLocales.at((currentLocaleIndex.value + 1) % availableLocales.length)
-})
+/** Код второго языка сайта */
+const otherLocale = computed(() => (locale.value === "ru" ? "en" : "ru"))
 </script>
 
 <template>
@@ -24,7 +14,7 @@ const nextLocaleCode = computed(() => {
       color="neutral"
       :label="locale"
       :locale="false"
-      :to="switchLocalePath(nextLocaleCode ?? 'ru')"
+      :to="switchLocalePath(otherLocale)"
       variant="soft"
     />
   </UTooltip>

@@ -20,5 +20,5 @@ defineProps<{
   </component>
   <p :class="[largeTitle ? '-mt-4' : '-mt-2']">{{ description }}</p>
   <!-- Список тегов -->
-  <LazyUiTags v-if="tags.length" data-testid="tags" :tags />
+  <UiTags v-if="tags.length" data-testid="tags" :tags />
 </template>

@@ -3,7 +3,7 @@ import type { VueWrapper } from "@vue/test-utils"
 
 import { shallowMount } from "@vue/test-utils"
 
-import { LazyUButton, PersonalProjectsCard, UBadge, UiCardContent } from "#components"
+import { PersonalProjectsCard, UBadge, UButton, UiCardContent } from "#components"
 import personalProjects from "~/tests/constants/personalProjects"
 
 describe("Компонент PersonalProjectsCard", () => {
@@ -14,7 +14,7 @@ describe("Компонент PersonalProjectsCard", () => {
   const cardContentAttributes = (attribute: string) =>
     wrapper.findComponent(UiCardContent).attributes(attribute)
   const githubLinkAttributes = (attribute: string) =>
-    wrapper.findComponent(LazyUButton).attributes(attribute)
+    wrapper.findComponent(UButton).attributes(attribute)
 
   beforeEach(() => {
     wrapper = shallowMount(PersonalProjectsCard, { props: { personalProject } })

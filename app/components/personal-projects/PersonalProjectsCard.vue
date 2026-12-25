@@ -25,7 +25,7 @@ const { t } = useI18n({ useScope: "local" })
         variant="subtle"
       />
       <!-- Ссылка на GitHub -->
-      <LazyUButton
+      <UButton
         v-if="personalProject.github"
         :aria-label="t('open')"
         color="neutral"

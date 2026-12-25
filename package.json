@@ -31,6 +31,10 @@
     "picomatch": "npm:picomatch@4.0.3"
   },
   "dependencies": {
+    "@iconify-json/bxl": "1.2.4",
+    "@iconify-json/icon-park-outline": "1.2.4",
+    "@iconify-json/lucide": "1.2.169",
+    "@iconify-json/simple-icons": "1.2.107",
     "@nuxt/image": "2.0.0",
     "@nuxt/ui": "4.3.0",
     "@nuxthub/core": "0.10.4",

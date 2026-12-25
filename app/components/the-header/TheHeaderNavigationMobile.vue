@@ -14,7 +14,7 @@ const { t } = useI18n({ useScope: "local" })
     <UButton
       :aria-label="t('menu')"
       color="neutral"
-      icon="heroicons:bars-2"
+      icon="lucide:menu"
       size="lg"
       variant="soft"
     />

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { format } from "date-fns"
-
 const { date } = defineProps<{
   /** Дата карточки */
   date: Date | null | string | undefined
@@ -8,14 +6,17 @@ const { date } = defineProps<{
 
 const { locale, t } = useI18n({ useScope: "local" })
 
-/** Форматированная дата */
-const formattedDate = computed(() =>
-  date
-    ? // Выводим текущую дату в формате «январь 2024»
-      format(date, "LLLL yyyy", { locale: locales[locale.value] })
-    : // Если дата не передана, то выводим «Настоящее время»
-      t("presentTime"),
-)
+/** Дата в формате «январь 2024» или «Настоящее время», если она не передана */
+const formattedDate = computed(() => {
+  if (!date) return t("presentTime")
+
+  const value = new Date(date)
+  // В базе лежит полночь по UTC, которая западнее Гринвича приходится на прошлый месяц
+  const month = value.toLocaleDateString(locale.value, { month: "long", timeZone: "UTC" })
+
+  // Вместе с годом `Intl` вывел бы «январь 2024 г.»
+  return `${month} ${value.getUTCFullYear()}`
+})
 </script>
 
 <template>

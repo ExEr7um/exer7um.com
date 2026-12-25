@@ -1,20 +1,24 @@
 <script setup lang="ts">
-import { formatDuration, intervalToDuration } from "date-fns"
+import { intervalToDuration } from "date-fns"
 
 defineProps<{
   /** Скрыть ли заголовок блока */
   hideTitle?: boolean
 }>()
 
-const { locale } = useI18n()
+const { t } = useI18n({ useScope: "local" })
 
 const { data: workplaces } = await useLocalizedFetch("/api/workplaces")
 
+const { months, years } = intervalToDuration({
+  end: new Date(),
+  start: workplaces.value?.at(-1)?.startDate ?? "",
+})
+
 /** Длительность полного опыта */
-const fullExperience = formatDuration(
-  intervalToDuration({ end: new Date(), start: workplaces.value?.at(-1)?.startDate ?? "" }),
-  { format: ["years", "months"], locale: locales[locale.value] },
-)
+const fullExperience = [years && t("years", years), months && t("months", months)]
+  .filter(Boolean)
+  .join(" ")
 </script>
 
 <template>
@@ -28,3 +32,12 @@ const fullExperience = formatDuration(
     </div>
   </UiBlock>
 </template>
+
+<i18n lang="yaml">
+en:
+  months: "{n} month | {n} months"
+  years: "{n} year | {n} years"
+ru:
+  months: "{n} месяц | {n} месяца | {n} месяцев"
+  years: "{n} год | {n} года | {n} лет"
+</i18n>

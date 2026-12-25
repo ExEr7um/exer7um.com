@@ -1,5 +1,11 @@
 <script setup lang="ts">
-const { t } = useI18n({ useScope: "local" })
+import { en, ru } from "zod/locales"
+import * as z from "zod/mini"
+
+/** Тексты ошибок Zod по языкам */
+const zodLocales = { en, ru }
+
+const { locale, t } = useI18n({ useScope: "local" })
 const toast = useToast()
 
 const state = shallowReactive<MessageSchema>({ email: "", message: "", name: "" })
@@ -23,6 +29,11 @@ async function submitForm() {
 
   toast.add({ color: "success", description: t("success.description"), title: t("success.title") })
 }
+
+// Локализация ошибок Zod
+watchImmediate(locale, (value) => {
+  z.config(zodLocales[value]())
+})
 
 // Фокусируемся на первом инпуте
 useFirstInputFocus()

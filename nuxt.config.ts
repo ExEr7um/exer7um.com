@@ -84,9 +84,8 @@ export default defineNuxtConfig({
   robots: { blockNonSeoBots: true },
   router: { options: { scrollBehaviorType: "smooth" } },
   routeRules: {
-    // Ключ кэша не учитывает хедеры и параметры запроса, поэтому API и служебные маршруты исключены
+    // Ключ кэша не учитывает хедеры и параметры запроса, поэтому API исключен. Переводы кэширует сам i18n
     "/**": { swr: true },
-    "/__nuxt_island/**": { cache: false },
     "/_i18n/**": { cache: false },
     "/about/": { prerender: true },
     "/api/**": { cache: false },

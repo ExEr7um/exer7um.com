@@ -32,6 +32,8 @@ export default defineNuxtConfig({
   $development: { modules: devModules, nitro: { experimental: { tasks: true } } },
   $production: {
     modules,
+    // С этим пресетом dev-сервер Nitro 3 работает в `workerd` и падает при запуске
+    nitro: { preset: "cloudflare-module" },
     vite: { vue: { template: { compilerOptions: { nodeTransforms: [removeTestId] } } } },
   },
   $test: { modules: testModules, sitemap: { enabled: false }, ui: { colorMode: false } },
@@ -73,13 +75,20 @@ export default defineNuxtConfig({
     ],
   },
   linkChecker: false,
-  nitro: { cloudflare: { deployConfig: true, nodeCompat: true }, preset: "cloudflare-module" },
+  nitro: {
+    // При пререндере нет доступа к KV
+    $prerender: { kv: { cache: { driver: "memory" } } },
+    cloudflare: { deployConfig: true, nodeCompat: true },
+  },
   ogImage: false,
   robots: { blockNonSeoBots: true },
   router: { options: { scrollBehaviorType: "smooth" } },
   routeRules: {
-    "*": { swr: true },
+    // Ключ кэша не учитывает хедеры и параметры запроса, поэтому API исключен. Переводы кэширует сам i18n
+    "/**": { swr: true },
+    "/_i18n/**": { cache: false },
     "/about/": { prerender: true },
+    "/api/**": { cache: false },
     "/contact-me/": { prerender: true },
   },
   runtimeConfig: { telegramChatId: "", telegramUrl: "" },

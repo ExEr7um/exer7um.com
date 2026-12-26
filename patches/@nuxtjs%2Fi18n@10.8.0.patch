@@ -1,0 +1,92 @@
+diff --git a/dist/module.mjs b/dist/module.mjs
+index 8b6e823af42718021dafd76225cd8a16c28b287e..e1ae49b2d70c1cb7eb9fb13b0bdd5eb22e3c39b0 100644
+--- a/dist/module.mjs
++++ b/dist/module.mjs
+@@ -2239,6 +2239,9 @@ async function setupNitro(ctx, nuxt) {
+   ]);
+   const plugin = ctx.resolver.resolve("./runtime/server/plugin");
+   addNitroPlugin({ nitro2: plugin, nitro3: plugin });
++  if (serverApi === "nitro3") {
++    addServerHandler({ middleware: true, handler: ctx.resolver.resolve("./runtime/server/redirect") });
++  }
+   const messagesHandler = ctx.resolver.resolve("./runtime/server/routes/messages");
+   addServerHandler({
+     route: `${ctx.options.serverRoutePrefix}/:hash/:locale/messages.json`,
+diff --git a/dist/runtime/server/plugin.js b/dist/runtime/server/plugin.js
+index 18407ece751ecb9650b470f32d3c3741177168ae..9c3018ff71fdf6652193836f12f275562263a709 100644
+--- a/dist/runtime/server/plugin.js
++++ b/dist/runtime/server/plugin.js
+@@ -73,8 +73,7 @@ export default definePlugin(async (hooks) => {
+       await initializeI18nContext(event);
+     }
+   });
+-  hooks.onBeforeRender(async (event) => {
+-    const ctx = tryUseI18nContext(event) || await initializeI18nContext(event);
++  const resolveRedirect = async (event) => {
+     if (!__I18N_SERVER_REDIRECT__) {
+       return;
+     }
+@@ -87,6 +86,7 @@ export default definePlugin(async (hooks) => {
+     if (!pathname.includes(__I18N_SERVER_ROUTE__) && !isExistingNuxtRoute(path)) {
+       return;
+     }
++    const ctx = tryUseI18nContext(event) || await initializeI18nContext(event);
+     const resolved = resolveRedirectPath(
+       renderPath,
+       path,
+@@ -109,6 +109,13 @@ export default definePlugin(async (hooks) => {
+       };
+       return ctx.redirect;
+     }
++  };
++  hooks.onBeforeCache?.(resolveRedirect, (event) => {
++    return __I18N_SERVER_REDIRECT__ && detection.enabled && (detection.redirectOn !== "root" || parsePath(getRenderPath(event)).pathname === "/");
++  });
++  hooks.onBeforeRender(async (event) => {
++    tryUseI18nContext(event) || await initializeI18nContext(event);
++    return resolveRedirect(event);
+   });
+   hooks.onRenderHTML((htmlContext, event) => {
+     const ctx = tryUseI18nContext(event);
+diff --git a/dist/runtime/server/redirect.js b/dist/runtime/server/redirect.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..bcc4820c04cf371e29a780442777691bb8f259a6
+--- /dev/null
++++ b/dist/runtime/server/redirect.js
+@@ -0,0 +1 @@
++export { redirectMiddleware as default } from "#i18n-server-runtime";
+diff --git a/dist/runtime/server/runtime/nitro3.js b/dist/runtime/server/runtime/nitro3.js
+index 5edd3438c1fb42197cf3a41437b9bb90bcda6b54..97e0fed5557d666c176956514922a8548603b121 100644
+--- a/dist/runtime/server/runtime/nitro3.js
++++ b/dist/runtime/server/runtime/nitro3.js
+@@ -10,12 +10,30 @@ import {
+   useServerHooks
+ } from "nuxt/server";
+ import { defineI18nMiddleware as _defineI18nMiddleware } from "../intlify.js";
++let resolveRedirect;
++let isDetectionRoute;
++export async function redirectMiddleware(event, next) {
++  const redirect = await resolveRedirect?.(event);
++  if (redirect) {
++    return new Response(null, { status: redirect.status, headers: { location: redirect.location } });
++  }
++  const response = await next();
++  // added outside of the cached handler, a response with an unkeyed `vary` is never cached
++  if (response instanceof Response && isDetectionRoute?.(event)) {
++    response.headers.append("vary", "Accept-Language, Cookie");
++  }
++  return response;
++}
+ export function definePlugin(setup) {
+   return _definePlugin((nitro) => {
+     const serverHooks = useServerHooks();
+     return setup({
+       onRequest: (fn) => nitro.hooks.hook("request", (event) => fn(event)),
+       onAfterResponse: (fn) => nitro.hooks.hook("response", (_response, event) => fn(event)),
++      onBeforeCache: (redirectFn, detectionFn) => {
++        resolveRedirect = redirectFn;
++        isDetectionRoute = detectionFn;
++      },
+       onBeforeRender: (fn) => serverHooks.hook("render:route", async (_context, extra) => {
+         const event = extra.event;
+         const redirect = await fn(event);

@@ -13,7 +13,6 @@ const modules = [
   "@nuxtjs/i18n",
   "@nuxtjs/seo",
   "@vueuse/nuxt",
-  "nuxt-shiki",
   "@nuxt/ui",
 ]
 
@@ -84,12 +83,6 @@ export default defineNuxtConfig({
     "/contact-me/": { prerender: true },
   },
   runtimeConfig: { telegramChatId: "", telegramUrl: "" },
-  shiki: {
-    bundledLangs: ["vue-html"],
-    bundledThemes: ["night-owl"],
-    defaultLang: "vue-html",
-    defaultTheme: "night-owl",
-  },
   site: { name: "ExEr7um", trailingSlash: true, url: "https://exer7um.com" },
   sitemap: { zeroRuntime: true },
   // Ассеты прошлых сборок не сохраняются между деплоями

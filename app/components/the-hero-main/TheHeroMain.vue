@@ -14,7 +14,7 @@ const { t } = useI18n({ useScope: "local" })
         <Social compact />
       </div>
     </div>
-    <TheHeroMainCode />
+    <TheHeroMainCode :title="t('title')" />
   </section>
 </template>
 

@@ -1,5 +1,5 @@
 import { relations } from "drizzle-orm"
-import { index, integer, sqliteTable } from "drizzle-orm/sqlite-core"
+import { integer, primaryKey, sqliteTable } from "drizzle-orm/sqlite-core"
 
 import { personalProjects } from "./personalProject"
 import { tags } from "./tag"
@@ -14,11 +14,7 @@ export const tagsToPersonalProjects = sqliteTable(
       .notNull()
       .references(() => tags.id),
   },
-  (table) => [
-    index("idx_tpp_personal_project_id").on(table.personalProjectId),
-    index("idx_tpp_tag_id").on(table.tagId),
-    index("idx_tpp_personal_project_tag").on(table.personalProjectId, table.tagId),
-  ],
+  (table) => [primaryKey({ columns: [table.personalProjectId, table.tagId] })],
 )
 
 export type TagsToPersonalProjectsInsert = typeof tagsToPersonalProjects.$inferInsert

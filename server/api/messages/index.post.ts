@@ -1,6 +1,7 @@
 import type { FetchError } from "ofetch"
 
 import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server"
+import { $fetch } from "ofetch"
 
 export default defineEventHandler(async (event) => {
   const runtimeConfig = useRuntimeConfig()

@@ -8,8 +8,10 @@ const { readValidatedBody, telegramFetch } = vi.hoisted(() => ({
   telegramFetch: vi.fn<(url: string, options: { body: unknown }) => Promise<void>>(),
 }))
 
-// В тестах `$fetch` подставляется автоимпортом приложения, а не глобальной переменной Nitro
-vi.mock("#build/fetch", () => ({ $fetch: telegramFetch }))
+vi.mock("ofetch", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("ofetch")>()),
+  $fetch: telegramFetch,
+}))
 
 vi.mock("nuxt/server", async (importOriginal) => ({
   ...(await importOriginal<typeof import("nuxt/server")>()),

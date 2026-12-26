@@ -29,7 +29,11 @@ const devModules = [...modules, "@nuxt/a11y", "@nuxt/hints"]
 const testModules = [...modules, "@nuxt/test-utils/module"]
 
 export default defineNuxtConfig({
-  $development: { modules: devModules, nitro: { experimental: { tasks: true } } },
+  $development: {
+    modules: devModules,
+    // С пресетом Cloudflare dev-сервер Nitro 3 работает в `workerd` и падает при запуске
+    nitro: { experimental: { tasks: true }, preset: "nitro-dev" },
+  },
   $production: {
     modules,
     vite: { vue: { template: { compilerOptions: { nodeTransforms: [removeTestId] } } } },
@@ -73,13 +77,22 @@ export default defineNuxtConfig({
     ],
   },
   linkChecker: false,
-  nitro: { cloudflare: { deployConfig: true, nodeCompat: true }, preset: "cloudflare-module" },
+  nitro: {
+    // При пререндере нет доступа к KV
+    $prerender: { kv: { cache: { driver: "memory" } } },
+    cloudflare: { deployConfig: true, nodeCompat: true },
+    preset: "cloudflare-module",
+  },
   ogImage: false,
   robots: { blockNonSeoBots: true },
   router: { options: { scrollBehaviorType: "smooth" } },
   routeRules: {
-    "*": { swr: true },
+    // Ключ кэша не учитывает хедеры и параметры запроса, поэтому API и служебные маршруты исключены
+    "/**": { swr: true },
+    "/__nuxt_island/**": { cache: false },
+    "/_i18n/**": { cache: false },
     "/about/": { prerender: true },
+    "/api/**": { cache: false },
     "/contact-me/": { prerender: true },
   },
   runtimeConfig: { telegramChatId: "", telegramUrl: "" },

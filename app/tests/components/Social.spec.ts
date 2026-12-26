@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { UButton } from "#components"
-import Social from "~/components/Social.server.vue"
+import Social from "~/components/Social.vue"
 
 describe("Компонент Social", () => {
   let wrapper: VueWrapper

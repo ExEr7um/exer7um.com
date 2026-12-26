@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import TheFooter from "~/components/TheFooter.server.vue"
+import TheFooter from "~/components/TheFooter.vue"
 
 describe("Компонент TheFooter", () => {
   let wrapper: VueWrapper

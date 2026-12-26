@@ -1,3 +1,5 @@
+import type { FetchError } from "ofetch"
+
 import { createError, defineEventHandler, readValidatedBody, useRuntimeConfig } from "nuxt/server"
 
 export default defineEventHandler(async (event) => {
@@ -11,14 +13,15 @@ export default defineEventHandler(async (event) => {
       baseURL: runtimeConfig.telegramUrl,
       body: {
         chat_id: runtimeConfig.telegramChatId,
-        parse_mode: "HTML",
-        text: `<b>Имя:</b> ${name}\r\n<b>Почта:</b> ${email}\r\n<b>Сообщение:</b> ${message}`,
+        text: `Имя: ${name}\nПочта: ${email}\nСообщение: ${message}`,
       },
       method: "POST",
     })
   } catch (error) {
-    // Выводим ошибку
-    throw createError({ message: String(error), status: 500 })
+    // Текст ошибки содержит адрес запроса, поэтому в лог пишем только ответ Telegram
+    console.error("Ошибка отправки сообщения в Telegram", (error as FetchError).data)
+
+    throw createError({ message: "Не удалось отправить сообщение", status: 500 })
   }
 
   return "OK"

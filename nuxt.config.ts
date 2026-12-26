@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto"
 import { builtinPresets } from "unimport"
 
 import removeTestId from "./app/utils/removeTestId.ts"
@@ -84,8 +85,19 @@ export default defineNuxtConfig({
   robots: { blockNonSeoBots: true },
   router: { options: { scrollBehaviorType: "smooth" } },
   routeRules: {
+    // Ответ зависит от языка посетителя: `@nuxtjs/i18n` перенаправляет с главной по cookie и `Accept-Language`
+    "/": { cache: false },
     // Ключ кэша не учитывает хедеры и параметры запроса, поэтому API исключен. Переводы кэширует сам i18n
-    "/**": { swr: true },
+    "/**": {
+      cache: {
+        maxAge: 60 * 60 * 24, // 1 день
+        // Уникально для сборки, чтобы после деплоя не отдавать страницы со ссылками на удаленные ассеты
+        name: randomUUID(),
+        // Без ограничения записи прошлых сборок остаются в KV навсегда
+        staleMaxAge: 60 * 60 * 24, // 1 день
+        swr: true,
+      },
+    },
     "/_i18n/**": { cache: false },
     "/about/": { prerender: true },
     "/api/**": { cache: false },

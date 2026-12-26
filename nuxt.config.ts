@@ -29,13 +29,11 @@ const devModules = [...modules, "@nuxt/a11y", "@nuxt/hints"]
 const testModules = [...modules, "@nuxt/test-utils/module"]
 
 export default defineNuxtConfig({
-  $development: {
-    modules: devModules,
-    // С пресетом Cloudflare dev-сервер Nitro 3 работает в `workerd` и падает при запуске
-    nitro: { experimental: { tasks: true }, preset: "nitro-dev" },
-  },
+  $development: { modules: devModules, nitro: { experimental: { tasks: true } } },
   $production: {
     modules,
+    // С этим пресетом dev-сервер Nitro 3 работает в `workerd` и падает при запуске
+    nitro: { preset: "cloudflare-module" },
     vite: { vue: { template: { compilerOptions: { nodeTransforms: [removeTestId] } } } },
   },
   $test: { modules: testModules, sitemap: { enabled: false }, ui: { colorMode: false } },
@@ -81,7 +79,6 @@ export default defineNuxtConfig({
     // При пререндере нет доступа к KV
     $prerender: { kv: { cache: { driver: "memory" } } },
     cloudflare: { deployConfig: true, nodeCompat: true },
-    preset: "cloudflare-module",
   },
   ogImage: false,
   robots: { blockNonSeoBots: true },

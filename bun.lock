@@ -44,6 +44,9 @@
       },
     },
   },
+  "patchedDependencies": {
+    "@nuxtjs/i18n@10.8.0": "patches/@nuxtjs%2Fi18n@10.8.0.patch",
+  },
   "overrides": {
     "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2",
   },

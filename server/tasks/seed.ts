@@ -1,4 +1,4 @@
-import { defineTask } from "nitropack/runtime"
+import { defineTask } from "nitro/task"
 
 export default defineTask({
   meta: { description: "Заполнение базы данных начальными данными", name: "db:seed" },

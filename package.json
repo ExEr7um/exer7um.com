@@ -27,8 +27,8 @@
   "dependencies": {
     "@iconify-json/bxl": "1.2.4",
     "@iconify-json/icon-park-outline": "1.2.4",
-    "@iconify-json/lucide": "1.2.169",
-    "@iconify-json/simple-icons": "1.2.107",
+    "@iconify-json/lucide": "1.2.171",
+    "@iconify-json/simple-icons": "1.2.108",
     "@nuxt/image": "2.2.1",
     "@nuxt/ui": "4.13.3",
     "@nuxthub/core": "0.10.17",
@@ -38,7 +38,7 @@
     "@vueuse/nuxt": "15.1.0",
     "date-fns": "4.4.0",
     "drizzle-orm": "0.45.4",
-    "nitro": "3.0.26122300",
+    "nitro": "3.0.26123000",
     "nuxt": "4.7.1",
     "vue": "3.5.48",
     "vue-router": "5.7.7",
@@ -56,14 +56,14 @@
     "@vue/test-utils": "2.6.0",
     "drizzle-kit": "0.31.11",
     "happy-dom": "21.0.4",
-    "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2",
+    "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.3",
     "vite-plus": "1.12.0",
     "vitest": "5.1.2",
-    "vue-tsc": "3.4.4",
+    "vue-tsc": "3.4.5",
     "wrangler": "4.177.0"
   },
   "overrides": {
-    "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.2"
+    "typescript": "npm:typescript-native-bridge@6.0.3-tsgo.7.1.2.bridge.3"
   },
   "patchedDependencies": {
     "@nuxtjs/i18n@10.8.0": "patches/@nuxtjs%2Fi18n@10.8.0.patch"
